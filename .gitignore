@@ -1,0 +1,8 @@
+# Compiled binaries and build artifacts
+*.exe
+*.o
+*.obj
+backend/assfb_server
+
+# Local WhatsApp screenshot (not needed in repository)
+WhatsApp Image*

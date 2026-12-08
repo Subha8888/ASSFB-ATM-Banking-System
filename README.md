@@ -1,18 +1,27 @@
 # ASSFB ATM & Digital Banking Simulation
 
-A college-project demo with HTML, CSS and JavaScript frontend, a C HTTP backend and SQLite database. Theme: red and black. Currency: Indian Rupees (INR / ₹).
+A college-project demo with HTML, CSS and JavaScript frontend, a C HTTP backend and SQLite database (`backend/assfb.db`). Theme: red and black. Currency: Indian Rupees (INR / ₹).
 
 ## Features
-- Account holder login
-- Balance enquiry
-- Cash deposit and withdrawal
-- Fund transfer between demo ASSFB accounts
-- Transaction history
-- Separate administrator login
-- Admin can view all customer profile details: account number, name, address, phone, email, date of birth, account type and balance
-- Admin can edit customer name, address, phone, email, date of birth, account type and (optionally) PIN
-- Admin can open new Savings, Current or Student accounts
-- Admin can edit administrator name, address, designation/position and bank name
+### Account Holder
+- Account holder login (`10010001` / `1234`, `10010002` / `2222`)
+- Cash Withdrawal & Cash Deposit
+- Fund Transfer between ASSFB accounts with live beneficiary verification
+- Balance Enquiry with live SQLite refresh
+- Mini Statement (Last 5 transactions + downloadable statement)
+- Download Receipt (latest transaction & per-transaction `.txt` receipt)
+- Account Details (account number, holder name, type, opening date, address, phone, email, DOB)
+- Change ATM PIN
+- Date-wise Transaction History (filter by single date, date range, or Today)
+- Update Contact Details (mobile number & email)
+
+### Administrator
+- Separate administrator login (`admin` / `9999`)
+- View all registered account holders (account numbers, names, addresses, phones, emails, DOBs, account types, balances) with search
+- Edit all customer profile details & change/reset customer PINs
+- Open new bank accounts (Savings, Current, or Student, with optional initial deposit)
+- Edit admin name, address, position/designation, bank name, **Admin Login ID**, and **Admin PIN**
+- Add additional administrators so multiple admins share full Admin Portal access
 - SQLite persistence in `backend/assfb.db`
 
 ## Demo credentials
@@ -22,27 +31,21 @@ A college-project demo with HTML, CSS and JavaScript frontend, a C HTTP backend 
 | Account holder | `10010002` | `2222` |
 | Admin | `admin` | `9999` |
 
-The database is created automatically the first time the backend runs. Demo accounts are inserted only if they do not already exist.
+The database (`backend/assfb.db`) is created automatically the first time the backend runs. Demo accounts are inserted only if they do not already exist.
 
 ## Run on Windows (VS Code)
 
-### 1. Install requirements
-- Install **Visual Studio Code**
-- Install **MinGW-w64 GCC** and make sure `gcc` is available in the VS Code terminal
-- Install the SQLite development library (header `sqlite3.h` and library `sqlite3`). If using MSYS2, open the UCRT64 terminal and install the GCC toolchain and SQLite development package:
-  `pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-sqlite3`
-
-### 2. Compile the C backend
-Open the project folder in VS Code. In the terminal, run:
+### 1. Compile the C backend
+The official SQLite3 amalgamation (`sqlite3.c` and `sqlite3.h`) is bundled in `backend/`, so no external SQLite SDK install is required.
+In the terminal:
 
 ```bash
 cd backend
-gcc server.c -o assfb_server.exe -lsqlite3 -lws2_32
+clang server.c sqlite3.c -O2 -o assfb_server.exe -lws2_32
 ```
+*(Or with MinGW-w64 GCC: `gcc server.c sqlite3.c -O2 -o assfb_server.exe -lws2_32`)*
 
-If your compiler cannot find `sqlite3.h` or `-lsqlite3`, install the SQLite development package for the same compiler environment and reopen the terminal.
-
-### 3. Start the backend
+### 2. Start the backend
 ```bash
 .\assfb_server.exe
 ```
@@ -51,17 +54,13 @@ You should see:
 
 Keep this terminal open while using the website.
 
-### 4. Open the frontend
-Open `frontend/index.html` in your browser. If you use the VS Code Live Server extension, right-click `index.html` → **Open with Live Server**.
-
-The frontend calls the C backend at `http://localhost:8080`.
+### 3. Open the frontend
+You can open **`http://localhost:8080`** directly in your browser (served by the C backend), or open `frontend/index.html` directly / via VS Code **Live Server** (which communicates with `http://localhost:8080/api`).
 
 ## Linux build
-Install the SQLite development package (for example `libsqlite3-dev`) and GCC, then:
-
 ```bash
 cd backend
-gcc server.c -o assfb_server -lsqlite3
+gcc server.c sqlite3.c -O2 -o assfb_server -lpthread -ldl -lm
 ./assfb_server
 ```
 
@@ -70,12 +69,15 @@ This is a learning project, **not a real banking system**. It is not safe for re
 
 ## Project structure
 ```text
-ASSFB_ATM_Banking_System/
+ASSFB-ATM-Banking-System/
 ├── frontend/
 │   ├── index.html
 │   ├── style.css
 │   └── app.js
 ├── backend/
-│   └── server.c
+│   ├── server.c
+│   ├── sqlite3.c
+│   ├── sqlite3.h
+│   └── assfb.db
 └── README.md
 ```

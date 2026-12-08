@@ -3,11 +3,12 @@ FROM gcc:13
 
 WORKDIR /app
 
-RUN apt-get update && apt-get install -y libsqlite3-dev \
-    && rm -rf /var/lib/apt/lists/*
+COPY backend/ ./backend/
 
-COPY . .
+WORKDIR /app/backend
 
-RUN gcc -O2 -o app main.c -lsqlite3
+RUN gcc -O2 -o server server.c sqlite3.c -lpthread -ldl -lm
 
-CMD ["./app"]
+EXPOSE 10000
+
+CMD ["./server"]

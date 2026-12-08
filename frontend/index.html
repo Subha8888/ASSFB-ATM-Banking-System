@@ -6,74 +6,185 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="#"><span class="brand-mark">A</span><span><b>ASSFB</b><small>SECURE DIGITAL BANKING</small></span></a>
+  <a class="brand" href="#"><span class="brand-mark">A</span><span><b id="brandName">ASSFB</b><small>SECURE DIGITAL BANKING</small></span></a>
   <nav><a href="#features">Services</a><a href="#security">Security</a><button class="outline" id="homeLogin">Login</button></nav>
 </header>
 <main>
   <section class="hero" id="home">
     <div class="hero-copy"><div class="eyebrow">YOUR MONEY. YOUR CONTROL.</div><h1>Banking made<br><em>simple & secure.</em></h1>
-      <p>Manage your money with confidence. Check balances, deposit, withdraw and transfer funds through your ASSFB digital banking portal.</p>
+      <p>Manage your money with confidence. Check balances, deposit, withdraw, transfer funds, filter date-wise history and download receipts through your ASSFB digital banking portal.</p>
       <div class="hero-actions"><button class="primary" id="customerStart">Account Holder Login <span>→</span></button><button class="secondary" id="adminStart">Admin Portal</button></div>
-      <div class="trust"><span>●</span> Demo banking environment <span class="sep">|</span> Amounts in Indian Rupees (INR)</div>
+      <div class="trust"><span>●</span> Demo banking environment (SQLite) <span class="sep">|</span> Amounts in Indian Rupees (INR)</div>
     </div>
-    <div class="hero-card"><div class="card-top"><span>ASSFB</span><span class="chip">▦</span></div><div class="card-label">DIGITAL ACCOUNT</div><div class="card-number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 2048</div><div class="card-bottom"><span>SECURE BANKING<br><b>ANYTIME, ANYWHERE</b></span><span class="card-logo">A<span>●</span></span></div></div>
+    <div class="hero-card"><div class="card-top"><span id="heroCardBank">ASSFB</span><span class="chip">▦</span></div><div class="card-label">DIGITAL ACCOUNT</div><div class="card-number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 2048</div><div class="card-bottom"><span>SECURE BANKING<br><b>ANYTIME, ANYWHERE</b></span><span class="card-logo">A<span>●</span></span></div></div>
   </section>
   <section class="features" id="features"><div class="section-head"><div class="eyebrow">BANKING SERVICES</div><h2>Everything you need,<br><em>in one place.</em></h2></div>
     <div class="feature-grid">
       <article><div class="feature-icon">₹</div><h3>Balance Enquiry</h3><p>View your available account balance instantly.</p></article>
       <article><div class="feature-icon">↓</div><h3>Cash Withdrawal</h3><p>Record a withdrawal from your account securely.</p></article>
-      <article><div class="feature-icon">＋</div><h3>Deposit</h3><p>Add funds to your account and view the update.</p></article>
+      <article><div class="feature-icon">＋</div><h3>Deposit</h3><p>Add funds to your account and download receipts.</p></article>
       <article><div class="feature-icon">⇄</div><h3>Fund Transfer</h3><p>Transfer money to another ASSFB account.</p></article>
     </div>
   </section>
-  <section class="security" id="security"><div><div class="eyebrow">BUILT FOR YOUR PEACE OF MIND</div><h2>Banking with<br><em>transparency.</em></h2></div><p>Every transaction is recorded in the project database with a date, type and amount. Admin tools are separated from customer access.</p></section>
+  <section class="security" id="security"><div><div class="eyebrow">BUILT FOR YOUR PEACE OF MIND</div><h2>Banking with<br><em>transparency.</em></h2></div><p>Every transaction is persisted in the SQLite database with a local date, type, balance and downloadable receipt. Admin tools are separated from customer access.</p></section>
 </main>
 <footer><span>© 2026 ASSFB — Academic ATM Simulation Project</span><span>Demo only · Not a real bank</span></footer>
 
 <div class="modal hidden" id="loginModal"><div class="modal-card"><button class="close" id="closeModal">×</button><div class="eyebrow" id="modalEyebrow">WELCOME BACK</div><h2 id="modalTitle">Account Holder Login</h2><p class="muted" id="modalDesc">Sign in using your account number and 4-digit PIN.</p>
-<form id="loginForm"><label>Account number<input id="loginAccount" placeholder="e.g. 10010001" required></label><label>4-digit PIN<input id="loginPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" required></label><button class="primary full" type="submit">Secure Login →</button></form>
-<div class="demo-hint" id="demoHint">Demo: Account 10010001 · PIN 1234</div><div id="loginError" class="error"></div></div></div>
+<form id="loginForm"><label><span id="loginIdLabel">Account number</span><input id="loginAccount" placeholder="e.g. 10010001" required></label><label>4-digit PIN<input id="loginPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" required></label><button class="primary full" type="submit">Secure Login →</button></form>
+<div class="demo-hint" id="demoHint">Demo: Account 10010001 / 10010002 · PIN 1234 / 2222</div><div id="loginError" class="error"></div></div></div>
 
 <section class="dashboard hidden" id="customerPanel">
-  <div class="dash-top"><div><div class="eyebrow">ASSFB DIGITAL BANKING</div><h2>Welcome, <span id="customerName">Customer</span></h2></div><button class="outline" id="customerLogout">Log out</button></div>
-  <div class="balance-card"><div><small>AVAILABLE BALANCE</small><div class="balance" id="customerBalance">₹0.00</div><small id="customerAccount">Account —</small></div><div class="balance-symbol">₹</div></div>
-  <div class="action-grid">
-    <form class="action-card" id="depositForm"><h3>＋ Deposit Money</h3><label>Amount (₹)<input type="number" min="1" step="0.01" id="depositAmount" required placeholder="Enter amount"></label><button class="primary full">Deposit</button></form>
-    <form class="action-card" id="withdrawForm"><h3>↓ Withdraw Money</h3><label>Amount (₹)<input type="number" min="1" step="0.01" id="withdrawAmount" required placeholder="Enter amount"></label><button class="primary full">Withdraw</button></form>
-    <form class="action-card" id="transferForm"><h3>⇄ Fund Transfer</h3><label>Beneficiary account<input id="toAccount" required placeholder="Recipient account number"></label><div id="beneficiaryPreview" class="muted">Enter account number to verify beneficiary name.</div><label>Amount (₹)<input type="number" min="1" step="0.01" id="transferAmount" required placeholder="Enter amount"></label><button class="primary full">Transfer</button></form>
-    <div class="action-card"><h3>◎ Balance Enquiry</h3><p class="muted">Your latest balance is shown above. Refresh it any time.</p><button class="secondary full" id="refreshBalance">Refresh Balance</button></div>
-    <form class="action-card" id="changePinForm"><h3>⌁ Change ATM PIN</h3><label>Current PIN<input id="oldPin" type="password" maxlength="4" inputmode="numeric" required></label><label>New PIN<input id="newCustomerPin" type="password" maxlength="4" inputmode="numeric" required></label><button class="primary full">Change PIN</button></form>
-    <form class="action-card" id="contactForm"><h3>✎ Update Contact Details</h3><label>Mobile number<input id="customerPhone"></label><label>Email address<input id="customerEmail" type="email"></label><button class="secondary full">Update Contact</button><small class="muted">Demo verification only; no real OTP is sent.</small></form>
+  <div class="dash-top">
+    <div><div class="eyebrow" id="customerBankEyebrow">ASSFB DIGITAL BANKING</div><h2>Welcome, <span id="customerName">Customer</span></h2></div>
+    <div class="dash-actions"><button class="secondary" id="downloadLatestReceipt" type="button" disabled>Download Latest Receipt</button><button class="outline" id="customerLogout">Log out</button></div>
   </div>
-  <div class="table-card"><div class="table-heading"><h3>Account Details</h3><span class="muted" id="accountOpened">Account opening date: —</span></div>
-    <div class="profile-grid"><div><small>Account type</small><b id="profileType">—</b></div><div><small>Address</small><b id="profileAddress">—</b></div><div><small>Mobile</small><b id="profilePhone">—</b></div><div><small>Email</small><b id="profileEmail">—</b></div><div><small>Date of birth</small><b id="profileDob">—</b></div></div></div>
-  <div class="table-card"><div class="table-heading"><h3>Transaction History / Mini Statement</h3><span class="muted">Account activity</span></div>
-  <div class="filters"><label>Filter by date <input type="date" id="transactionDate"></label><button class="secondary" id="clearDateFilter" type="button">Clear filter</button></div><div class="table-scroll"><table><thead><tr><th>Date & Time</th><th>Type</th><th>Details</th><th>Amount</th><th>Receipt</th></tr></thead><tbody id="transactionsBody"><tr><td colspan="4">Loading transactions…</td></tr></tbody></table></div></div>
-  <div id="customerMessage" class="message"></div>
+  <div id="customerMessage" class="message hidden"></div>
+  <div class="balance-card">
+    <div><small>AVAILABLE BALANCE</small><div class="balance" id="customerBalance">₹0.00</div><small id="customerAccount">Account —</small></div>
+    <div class="balance-symbol">₹</div>
+  </div>
+  <div class="action-grid">
+    <form class="action-card" id="depositForm"><h3>＋ Cash Deposit</h3><label>Amount (₹)<input type="number" min="1" step="0.01" id="depositAmount" required placeholder="Enter amount"></label><button class="primary full">Deposit</button></form>
+    <form class="action-card" id="withdrawForm"><h3>↓ Cash Withdrawal</h3><label>Amount (₹)<input type="number" min="1" step="0.01" id="withdrawAmount" required placeholder="Enter amount"></label><button class="primary full">Withdraw</button></form>
+    <form class="action-card" id="transferForm"><h3>⇄ Fund Transfer</h3><label>Beneficiary account<input id="toAccount" required placeholder="Recipient account number"></label><div id="beneficiaryPreview" class="muted">Enter account number to verify beneficiary name.</div><label>Amount (₹)<input type="number" min="1" step="0.01" id="transferAmount" required placeholder="Enter amount"></label><button class="primary full">Transfer</button></form>
+    <div class="action-card"><h3>◎ Balance Enquiry</h3><p class="muted">Your live balance from the SQLite database is shown above. Refresh anytime.</p><button class="secondary full" id="refreshBalance" type="button">Refresh Balance</button></div>
+    <form class="action-card" id="changePinForm"><h3>⌁ Change ATM PIN</h3><label>Current PIN<input id="oldPin" type="password" maxlength="4" inputmode="numeric" required placeholder="••••"></label><label>New 4-digit PIN<input id="newCustomerPin" type="password" maxlength="4" inputmode="numeric" required placeholder="••••"></label><button class="primary full">Change PIN</button></form>
+    <form class="action-card" id="contactForm"><h3>✎ Update Contact Details</h3><label>Mobile number<input id="customerPhone" placeholder="10-digit mobile"></label><label>Email address<input id="customerEmail" type="email" placeholder="name@example.com"></label><button class="secondary full">Update Contact</button><small class="muted">Demo verification only; updates SQLite directly.</small></form>
+  </div>
+  <div class="table-card">
+    <div class="table-heading"><h3>Account Details</h3><span class="muted" id="accountOpened">Account opening date: —</span></div>
+    <div class="profile-grid">
+      <div><small>Account number</small><b id="profileAccount">—</b></div>
+      <div><small>Account holder</small><b id="profileName">—</b></div>
+      <div><small>Account type</small><b id="profileType">—</b></div>
+      <div><small>Address</small><b id="profileAddress">—</b></div>
+      <div><small>Mobile</small><b id="profilePhone">—</b></div>
+      <div><small>Email</small><b id="profileEmail">—</b></div>
+      <div><small>Date of birth</small><b id="profileDob">—</b></div>
+    </div>
+  </div>
+  <div class="table-card">
+    <div class="table-heading">
+      <h3>Mini Statement &amp; Date-wise History</h3>
+      <div class="mode-tabs">
+        <button class="tab-btn active" id="btnMiniStatement" type="button">Mini Statement (Last 5)</button>
+        <button class="tab-btn" id="btnAllHistory" type="button">Full History</button>
+        <button class="secondary small-pad" id="downloadMiniStatement" type="button">Download Mini Statement</button>
+      </div>
+    </div>
+    <div class="filters">
+      <label>Date / From <input type="date" id="fromDate"></label>
+      <label>To (optional) <input type="date" id="toDate"></label>
+      <button class="primary small-pad" id="applyDateFilter" type="button">Date-wise Filter</button>
+      <button class="secondary small-pad" id="todayDateFilter" type="button">Today</button>
+      <button class="secondary small-pad" id="clearDateFilter" type="button">Clear</button>
+    </div>
+    <div class="muted history-summary" id="historySummary">Showing Mini Statement (Last 5 transactions)</div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Txn ID</th><th>Date &amp; Time</th><th>Type</th><th>Details</th><th>Amount</th><th>Balance</th><th>Receipt</th></tr></thead>
+        <tbody id="transactionsBody"><tr><td colspan="7">Loading transactions…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
 </section>
 
 <section class="dashboard hidden" id="adminPanel">
-  <div class="dash-top"><div><div class="eyebrow">ASSFB CONTROL CENTRE</div><h2>Administrator Portal</h2></div><button class="outline" id="adminLogout">Log out</button></div>
-  <div class="admin-grid">
-    <div class="action-card"><h3>Bank Overview</h3><div class="stat" id="accountCount">—</div><small class="muted">Registered accounts</small></div>
-    <form class="action-card" id="adminProfileForm"><h3>Admin Profile</h3><label>Full name<input id="adminName" required></label><label>Address<input id="adminAddress" required></label><label>Position / Designation<input id="adminPosition" required></label><label>Bank name<input id="bankName" required></label><button class="primary full">Save Admin Details</button></form>
+  <div class="dash-top">
+    <div><div class="eyebrow">ASSFB CONTROL CENTRE</div><h2>Administrator Portal</h2><p class="muted admin-meta" id="adminHeaderMeta">Signed in as Administrator</p></div>
+    <button class="outline" id="adminLogout">Log out</button>
   </div>
-  <div class="table-card"><div class="table-heading"><h3>Account Holder Management</h3><span class="muted">Edit customer details and account status</span></div><div class="table-scroll"><table><thead><tr><th>Account</th><th>Name</th><th>Address</th><th>Phone</th><th>Email</th><th>DOB</th><th>Type</th><th>Balance</th><th>Action</th></tr></thead><tbody id="adminAccountsBody"></tbody></table></div></div>
-  <div class="action-card edit-card"><h3>Edit All Account Holder Details</h3><form id="editAccountForm" class="edit-grid">
-    <label>Account number<input id="editAccountNo" readonly required></label><label>Full name<input id="editName" required></label>
-    <label>Address<input id="editAddress" required></label><label>Phone<input id="editPhone"></label>
-    <label>Email<input id="editEmail" type="email"></label><label>Date of birth<input id="editDob" type="date"></label>
-    <label>Account type<select id="editType"><option>Savings</option><option>Current</option><option>Student</option></select></label>
-    <label>New 4-digit PIN<input id="editPin" maxlength="4" inputmode="numeric" placeholder="Leave blank to keep current"></label>
-    <button class="primary">Save All Changes</button></form></div>
-  <div class="action-card edit-card"><h3>Open New Account</h3><form id="createAccountForm" class="edit-grid">
-    <label>New account number<input id="newAccount" required placeholder="e.g. 10010003"></label>
-    <label>Temporary 4-digit PIN<input id="newPin" required maxlength="4" inputmode="numeric"></label>
-    <label>Full name<input id="newName" required></label><label>Address<input id="newAddress" required></label>
-    <label>Phone<input id="newPhone"></label><label>Email<input id="newEmail" type="email"></label>
-    <label>Date of birth<input id="newDob" type="date"></label>
-    <label>Account type<select id="newType"><option>Savings</option><option>Current</option><option>Student</option></select></label>
-    <button class="primary">＋ Open Account</button></form></div>
-  <div id="adminMessage" class="message"></div>
+  <div id="adminMessage" class="message hidden"></div>
+  <div class="admin-grid">
+    <div class="action-card">
+      <h3>Bank Overview</h3>
+      <div class="stat" id="accountCount">—</div><small class="muted">Registered customer accounts</small>
+      <div class="stat stat-sub" id="totalDeposits">₹0.00</div><small class="muted">Total customer balance</small>
+      <div class="stat stat-admin" id="adminCount">—</div><small class="muted">Authorized administrators</small>
+      <hr class="divider">
+      <div class="admin-summary-list">
+        <div><small>Signed-in Admin ID</small><b id="summaryAdminId">—</b></div>
+        <div><small>Designation</small><b id="summaryAdminPos">—</b></div>
+        <div><small>Address</small><b id="summaryAdminAddr">—</b></div>
+      </div>
+    </div>
+    <form class="action-card" id="adminProfileForm">
+      <h3>My Admin Profile &amp; Credentials</h3>
+      <div class="edit-grid two-col">
+        <label>Admin Login ID<input id="adminId" required placeholder="e.g. admin"></label>
+        <label>New 4-digit Admin PIN<input id="adminPin" type="password" maxlength="4" inputmode="numeric" placeholder="Leave blank to keep current"></label>
+        <label>Full name<input id="adminName" required></label>
+        <label>Position / Designation<input id="adminPosition" required></label>
+        <label>Address<input id="adminAddress" required></label>
+        <label>Bank name<input id="bankName" required></label>
+      </div>
+      <button class="primary full">Save Admin Profile &amp; Credentials</button>
+    </form>
+  </div>
+  <div class="table-card">
+    <div class="table-heading">
+      <h3>Registered Account Holders</h3>
+      <input class="search-input" id="adminSearch" type="search" placeholder="Search by account, name, phone, email or type...">
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Account</th><th>Name</th><th>Address</th><th>Phone</th><th>Email</th><th>DOB</th><th>Type</th><th>Balance</th><th>Action</th></tr></thead>
+        <tbody id="adminAccountsBody"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="action-card edit-card" id="editAccountCard">
+    <h3>Edit Customer Profile &amp; Reset PIN</h3>
+    <form id="editAccountForm" class="edit-grid">
+      <label>Account number<input id="editAccountNo" readonly required placeholder="Click Edit on a customer above"></label>
+      <label>Full name<input id="editName" required></label>
+      <label>Address<input id="editAddress" required></label>
+      <label>Phone<input id="editPhone"></label>
+      <label>Email<input id="editEmail" type="email"></label>
+      <label>Date of birth<input id="editDob" type="date"></label>
+      <label>Account type<select id="editType"><option>Savings</option><option>Current</option><option>Student</option></select></label>
+      <label>New 4-digit PIN<input id="editPin" type="password" maxlength="4" inputmode="numeric" placeholder="Leave blank to keep current"></label>
+      <button class="primary">Save Customer Changes</button>
+    </form>
+  </div>
+  <div class="action-card edit-card">
+    <h3>Open New Bank Account</h3>
+    <form id="createAccountForm" class="edit-grid">
+      <label>New account number<input id="newAccount" required placeholder="e.g. 10010003"></label>
+      <label>Temporary 4-digit PIN<input id="newPin" type="password" required maxlength="4" inputmode="numeric" placeholder="4 digits"></label>
+      <label>Full name<input id="newName" required></label>
+      <label>Address<input id="newAddress" required></label>
+      <label>Phone<input id="newPhone"></label>
+      <label>Email<input id="newEmail" type="email"></label>
+      <label>Date of birth<input id="newDob" type="date"></label>
+      <label>Account type<select id="newType"><option>Savings</option><option>Current</option><option>Student</option></select></label>
+      <label>Initial deposit (₹)<input id="newBalance" type="number" min="0" step="0.01" value="0" placeholder="0.00"></label>
+      <button class="primary">＋ Open Account</button>
+    </form>
+  </div>
+  <div class="table-card">
+    <div class="table-heading">
+      <h3>Authorized Administrators</h3>
+      <span class="muted">All listed administrators have full Admin Portal access</span>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Admin ID</th><th>Full Name</th><th>Position / Designation</th><th>Address</th><th>Added On</th><th>Access</th></tr></thead>
+        <tbody id="adminsBody"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="action-card edit-card">
+    <h3>Add Another Administrator</h3>
+    <form id="createAdminForm" class="edit-grid">
+      <label>New Admin Login ID<input id="newAdminId" required placeholder="e.g. admin2"></label>
+      <label>Temporary 4-digit PIN<input id="newAdminPin" type="password" required maxlength="4" inputmode="numeric" placeholder="4 digits"></label>
+      <label>Full name<input id="newAdminName" required placeholder="e.g. Priya Sen"></label>
+      <label>Position / Designation<input id="newAdminPosition" required placeholder="e.g. Assistant Manager"></label>
+      <label>Address<input id="newAdminAddress" required placeholder="Branch / Office address"></label>
+      <button class="primary">＋ Add New Admin</button>
+    </form>
+  </div>
 </section>
 </body><script src="app.js"></script></html>

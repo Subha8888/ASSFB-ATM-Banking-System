@@ -2,7 +2,7 @@ const API =
   (location.protocol === "http:" || location.protocol === "https:") &&
   location.port === "8080"
     ? "/api"
-    : "http://localhost:8080/api";
+    : "http://https://assfb-atm-banking-system.onrender.com
 
 let currentAccount = null;
 let currentCustomer = null;

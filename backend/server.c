@@ -37,7 +37,7 @@ typedef int socket_t;
 #include <time.h>
 #include "sqlite3.h"
 
-static int PORT 8080
+static int PORT=8080;
 #define MAX_REQ 131072
 static sqlite3 *db = NULL;
 static char g_base_dir[1024] = ".";

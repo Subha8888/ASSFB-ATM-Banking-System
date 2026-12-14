@@ -1,9 +1,9 @@
-
 FROM gcc:13
 
 WORKDIR /app
 
 COPY backend/ ./backend/
+COPY frontend/ ./frontend/
 
 WORKDIR /app/backend
 

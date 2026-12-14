@@ -37,7 +37,7 @@ typedef int socket_t;
 #include <time.h>
 #include "sqlite3.h"
 
-#define PORT 8080
+static int PORT 8080
 #define MAX_REQ 131072
 static sqlite3 *db = NULL;
 static char g_base_dir[1024] = ".";
@@ -1560,6 +1560,10 @@ static void handle_client(socket_t client) {
 int main(int argc, char **argv) {
   init_base_dir(argc > 0 ? argv[0] : NULL);
   init_db();
+  const char *render_port = getenv("PORT");
+if (render_port && *render_port) {
+    PORT = atoi(render_port);
+}
 
 #ifdef _WIN32
   WSADATA w;
